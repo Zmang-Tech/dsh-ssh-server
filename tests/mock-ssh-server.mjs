@@ -33,6 +33,40 @@ export const MOCK_BANNER = 'dsh-ssh-server mock SSH server'
 /** Marker thrown when an exec stream is closed/timed out mid-command. */
 const ABORTED = Symbol('mock-ssh-aborted')
 
+/**
+ * Generate an ed25519 host key pair whose public blob round-trips.
+ *
+ * ssh2's `generateKeyPairSync` intermittently emits a malformed public key
+ * (~0.5% of calls), which previously made CI fail at random with
+ * "could not derive the host key blob". Regenerate until the private key and
+ * the public key agree on the same SSH public blob.
+ * @returns {{ keyPair: { private: string, public: string }, publicBlob: Buffer }}
+ */
+export function generateValidHostKeyPair() {
+  for (let attempt = 0; attempt < 25; attempt += 1) {
+    const keyPair = ssh2.utils.generateKeyPairSync('ed25519')
+    let parsedPrivate
+    let parsedPublic
+    try {
+      parsedPrivate = ssh2.utils.parseKey(keyPair.private)
+      parsedPublic = ssh2.utils.parseKey(keyPair.public)
+    } catch {
+      continue
+    }
+    if (parsedPrivate instanceof Error || parsedPublic instanceof Error) continue
+    try {
+      const privateBlob = parsedPrivate.getPublicSSH()
+      const publicBlob = parsedPublic.getPublicSSH()
+      if (privateBlob && publicBlob && Buffer.compare(privateBlob, publicBlob) === 0) {
+        return { keyPair, publicBlob }
+      }
+    } catch {
+      // try another pair
+    }
+  }
+  throw new Error('mock-ssh-server: could not generate a valid host key pair')
+}
+
 // ---------------------------------------------------------------------------
 // Temp roots and file trees
 // ---------------------------------------------------------------------------
@@ -988,12 +1022,9 @@ export async function startMockSshServer(options = {}) {
   const rootDir = createdRoot ? createdRoot.rootDir : path.resolve(options.rootDir)
   if (createdRoot && options.files) writeTree(rootDir, options.files)
 
-  const keyPair = ssh2.utils.generateKeyPairSync('ed25519')
+  const { keyPair, publicBlob } = generateValidHostKeyPair()
   const privateKeyPem = keyPair.private
   const publicKeyPem = keyPair.public
-  const parsed = ssh2.utils.parseKey(publicKeyPem)
-  const publicBlob = parsed instanceof Error ? null : parsed.getPublicSSH()
-  if (!publicBlob) throw new Error('mock-ssh-server: could not derive the host key blob')
   const fingerprint = `SHA256:${createHash('sha256').update(publicBlob).digest('base64').replace(/=+$/u, '')}`
 
   /** Every `exec` command received (raw command string). */
