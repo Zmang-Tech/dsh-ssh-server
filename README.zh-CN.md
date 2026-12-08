@@ -300,7 +300,7 @@ Agent 可以只用该工具完成：例如先 `status` 或 `connect`，再 `read
 
 ```bash
 npm install
-npm test                                           # node --test tests/
+npm test                                           # node scripts/run-tests.mjs
 node --check index.js && node --check client.js    # 语法检查
 ```
 

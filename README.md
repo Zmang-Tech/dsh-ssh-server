@@ -343,7 +343,7 @@ Requirements: Node.js ≥ 22 and npm. `ssh2` is the only runtime dependency.
 
 ```bash
 npm install
-npm test                                           # node --test tests/
+npm test                                           # node scripts/run-tests.mjs
 node --check index.js && node --check client.js    # syntax checks
 ```
 
