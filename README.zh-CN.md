@@ -45,6 +45,26 @@ DeepSeek Harness（DSH）插件包：在左侧栏「SSH远程」面板中管理 
   管理页没有打开，模型也能操作远程机器；它与面板共享当前主机和工作目录。
 - **密钥不会进入浏览器**，除非你在表单中通过眼睛图标显式查看某个字段；所有 SSH 流量都留在宿主端。
 
+## 界面截图
+
+以下截图均来自在 DSH Web GUI 中安装并启用后的插件页面。
+
+**文件**——主机下拉框、远程会话卡片、目录浏览器和文件编辑器。
+
+![文件标签页：主机下拉框、远程文件浏览器与编辑器](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/files.png)
+
+**终端**——在当前 SSH 会话中执行远程命令。
+
+![终端标签页](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/terminal.png)
+
+**主机**——已保存主机的连接/测试/编辑操作、默认标记与 SSH 配置导入。
+
+![主机标签页](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/hosts.png)
+
+**设置**——配置文件路径与重新加载、主机指纹校验、超时与读取上限。
+
+![设置标签页](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/settings.png)
+
 ## 安装到 DSH
 
 ### bundle 如何加载

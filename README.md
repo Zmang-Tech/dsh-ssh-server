@@ -54,6 +54,26 @@ The sidebar icon then opens the page in the main column, with four view tabs —
 - **Secrets never reach the browser** unless you explicitly reveal one field with the eye toggle, and
   all SSH traffic stays on the Host.
 
+## Screenshots
+
+All screenshots are taken from the installed bundle in the DSH Web GUI.
+
+**Files** — saved-host dropdown, the remote session card, the directory browser and the file editor.
+
+![Files tab: host dropdown, remote file browser and editor](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/files.png)
+
+**Terminal** — run commands on the remote host through the current SSH session.
+
+![Terminal tab](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/terminal.png)
+
+**Hosts** — saved hosts with connect/test/edit actions, the default marker and SSH-config import.
+
+![Hosts tab](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/hosts.png)
+
+**Settings** — config file path and reload, host-key verification, timeouts and read limits.
+
+![Settings tab](https://raw.githubusercontent.com/Zmang-Tech/dsh-ssh-server/dev/images/settings.png)
+
 ## Install into DSH
 
 ### How the bundle loads
