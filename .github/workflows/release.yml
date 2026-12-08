@@ -12,8 +12,11 @@ jobs:
     name: Build release zip and publish GitHub release
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, so the standard
+      # checkout action cannot fetch by raw object id. Clone the tag instead.
+      - name: Clone source
+        run: |
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - name: Build plugin zip
         run: |
@@ -73,9 +76,10 @@ jobs:
         if: env.NPM_TOKEN == ''
         run: echo "NPM_TOKEN secret is not configured; skipping npm publish (release zip was still built)."
 
-      - name: Checkout repository
+      - name: Clone source
         if: env.NPM_TOKEN != ''
-        uses: actions/checkout@v4
+        run: |
+          git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
 
       - name: Set up Node.js 22
         if: env.NPM_TOKEN != ''

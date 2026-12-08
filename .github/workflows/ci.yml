@@ -14,8 +14,13 @@ jobs:
     name: Test on Node 22
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, so the standard
+      # checkout action cannot fetch by raw object id. Clone the branch instead.
+      - name: Clone source
+        run: |
+          repo="${{ github.event.pull_request.head.repo.full_name || github.repository }}"
+          ref="${{ github.event.pull_request.head.ref || github.ref_name }}"
+          git clone --depth 1 --branch "$ref" "https://x-access-token:${{ github.token }}@github.com/$repo.git" .
 
       - name: Set up Node.js 22
         uses: actions/setup-node@v5
