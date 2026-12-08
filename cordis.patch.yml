@@ -1,0 +1,5 @@
+# dsh-ssh-server bundle: the Host row loads index.js (fetch routes + agent tool);
+# its package.json `dsh.client` declaration makes the web app load client.js.
+- insert:
+    - id: ssh-server
+      name: dsh-ssh-server

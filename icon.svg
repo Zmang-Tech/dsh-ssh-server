@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="SSH remote terminal">
+  <rect x="28" y="54" width="200" height="148" rx="26" fill="#2CD4BF"/>
+  <rect x="42" y="98" width="172" height="90" rx="16" fill="#0B2A38"/>
+  <circle cx="58" cy="76" r="6" fill="#0B2A38"/>
+  <circle cx="78" cy="76" r="6" fill="#0B2A38"/>
+  <circle cx="98" cy="76" r="6" fill="#0B2A38"/>
+  <path d="M64 118 L80 118 L102 144 L80 170 L64 170 L86 144 Z" fill="#EAF7F3"/>
+  <rect x="110" y="151" width="32" height="13" rx="3" fill="#EAF7F3"/>
+  <rect x="156" y="117" width="44" height="13" rx="6.5" fill="#2CD4BF"/>
+  <rect x="156" y="136" width="44" height="13" rx="6.5" fill="#2CD4BF"/>
+  <rect x="156" y="155" width="44" height="13" rx="6.5" fill="#2CD4BF"/>
+  <circle cx="190" cy="123.5" r="2.5" fill="#0B2A38"/>
+  <circle cx="190" cy="142.5" r="2.5" fill="#0B2A38"/>
+  <circle cx="190" cy="161.5" r="2.5" fill="#0B2A38"/>
+</svg>

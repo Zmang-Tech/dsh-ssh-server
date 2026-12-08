@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SSH 远程",
+    "description": "在侧边栏管理已保存的 SSH 远程主机，把主机清单写在插件安装目录的配置文件中，通过 SFTP 浏览和编辑远程目录、执行远程命令，并让智能体在对话中通过 ssh_server 工具直接操作远程文件。",
+    "detail": "docs/DETAIL.md"
+  }
+}

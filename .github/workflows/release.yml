@@ -1,0 +1,97 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build release zip and publish GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build plugin zip
+        run: |
+          set -euo pipefail
+          # Tag v1.0.0 produces dsh-ssh-server-v1.0.0.zip with one dsh-ssh-server/ folder.
+          folder="dsh-ssh-server"
+          zip_name="dsh-ssh-server-${GITHUB_REF_NAME}.zip"
+          mkdir -p "dist/$folder"
+          cp -R index.js client.js lib cordis.patch.yml locale docs icon.svg \
+            README.md README.zh-CN.md CHANGELOG.md LICENSE package.json "dist/$folder/"
+          if [ -f NOTICE ]; then cp NOTICE "dist/$folder/"; fi
+          node -e "const fs = require('fs'); const p = JSON.parse(fs.readFileSync('dist/$folder/package.json', 'utf8')); if (!p.dependencies || !p.dependencies.ssh2) { console.error('release package.json lost its ssh2 dependency'); process.exit(1); } console.log('package.json dependencies preserved:', JSON.stringify(p.dependencies));"
+          cd dist
+          zip -r "$zip_name" "$folder"
+          echo "Built dist/$zip_name"
+          unzip -l "$zip_name"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/dsh-ssh-server-${{ github.ref_name }}.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: false
+          body: |
+            `dsh-ssh-server` ${{ github.ref_name }} release bundle.
+
+            **Install.** Extract `dsh-ssh-server-${{ github.ref_name }}.zip`; it contains one
+            `dsh-ssh-server/` folder with the runtime files and a `package.json` whose dependencies
+            (`ssh2`) are preserved. In DSH open **Plugins → Add plugin**, select the extracted
+            `dsh-ssh-server/` folder (or install the package from npm), enable the bundle, then
+            refresh the Web GUI. The `SSH远程` / "SSH remote" icon appears in the left sidebar.
+
+            **Docs.** Setup, config file, the `ssh_server` agent tool and security notes are in the
+            README: https://github.com/${{ github.repository }}#readme
+
+            **Verify.** `sha256sum dsh-ssh-server-${{ github.ref_name }}.zip`
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Print release asset
+        run: |
+          echo "Release asset: dsh-ssh-server-${GITHUB_REF_NAME}.zip"
+          sha256sum "dist/dsh-ssh-server-${GITHUB_REF_NAME}.zip"
+
+  publish:
+    name: Publish to npm
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      # Project the secret into the env context: the `secrets` context cannot be
+      # used in `if:` expressions, so the step guards below check env.NPM_TOKEN.
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - name: Skip npm publish when NPM_TOKEN is not configured
+        if: env.NPM_TOKEN == ''
+        run: echo "NPM_TOKEN secret is not configured; skipping npm publish (release zip was still built)."
+
+      - name: Checkout repository
+        if: env.NPM_TOKEN != ''
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        if: env.NPM_TOKEN != ''
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        if: env.NPM_TOKEN != ''
+        run: npm ci --no-audit --no-fund
+
+      - name: Publish package
+        if: env.NPM_TOKEN != ''
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

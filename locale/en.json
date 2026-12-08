@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SSH remote",
+    "description": "Manage saved SSH hosts from a sidebar panel, keep the host list in a config file inside the plugin installation directory, browse and edit remote directories over SFTP, run remote commands, and let the agent operate remote files in chat through the ssh_server tool.",
+    "detail": "docs/DETAIL.md"
+  }
+}

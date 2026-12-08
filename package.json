@@ -1,0 +1,79 @@
+{
+  "name": "dsh-ssh-server",
+  "version": "1.0.0",
+  "description": "SSH remote host manager for DeepSeek Harness: saved hosts in a plugin config file, a sidebar SSH remote panel, remote directory browsing and file editing, remote command execution, and an ssh_server tool the agent uses to operate remote files directly in chat.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Zmang-Tech",
+    "url": "https://github.com/Zmang-Tech"
+  },
+  "type": "module",
+  "main": "index.js",
+  "icon": "./icon.svg",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://github.com/Zmang-Tech/dsh-ssh-server#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zmang-Tech/dsh-ssh-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zmang-Tech/dsh-ssh-server/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "ssh",
+    "sftp",
+    "remote",
+    "file-manager",
+    "terminal"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node --check index.js && node --check client.js && node -e \"import('./lib/util.js')\"",
+    "prepublishOnly": "npm run check"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "ssh2": "^1.17.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
