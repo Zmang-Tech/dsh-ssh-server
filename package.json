@@ -35,7 +35,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node scripts/run-tests.mjs",
     "check": "node --check index.js && node --check client.js && node -e \"import('./lib/util.js')\"",
     "prepublishOnly": "npm run check"
   },
